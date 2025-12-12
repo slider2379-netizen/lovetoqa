@@ -1,0 +1,226 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>مفاجأة حب ❤️</title>  
+<style>  
+  body {  
+    margin: 0;  
+    font-family: 'Arial', sans-serif;  
+    background-color: pink;  
+    overflow: hidden;  
+  }  /* صفحات */
+.page {
+position: absolute;
+width: 100%;
+height: 100%;
+top: 0; left: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+transition: all 1s ease;
+opacity: 0;
+z-index: 0;
+}
+
+.page.active {
+opacity: 1;
+z-index: 10;
+}
+
+.login-box, .welcome-box, .rocket-box, .love-box {
+background-color: rgba(255, 255, 255, 0.9);
+padding: 40px;
+border-radius: 20px;
+text-align: center;
+box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+input {
+padding: 10px;
+margin: 10px 0;
+width: 80%;
+border-radius: 10px;
+border: 1px solid #ccc;
+}
+
+button {
+padding: 10px 20px;
+border: none;
+background-color: #ff69b4;
+color: white;
+font-size: 16px;
+border-radius: 10px;
+cursor: pointer;
+}
+
+button:hover {
+background-color: #ff1493;
+}
+
+/* الصاروخ */
+#rocket {
+width: 50px;
+transition: transform 1s;
+}
+
+#progressContainer {
+width: 300px;
+height: 30px;
+background-color: #ffe4e1;
+border-radius: 15px;
+margin-top: 20px;
+overflow: hidden;
+}
+
+#progressBar {
+width: 0;
+height: 100%;
+background-color: #ff1493;
+border-radius: 15px;
+text-align: center;
+color: white;
+line-height: 30px;
+}
+
+/* الصفحة الرومانسية */
+#lovePage div {
+position: relative;
+z-index: 1;
+text-align: center;
+color: white;
+}
+
+#lovePage h1 {
+font-size: 3em;
+margin-bottom: 20px;
+text-shadow: 2px 2px 5px #ff69b4;
+}
+
+#lovePage p {
+font-size: 1.5em;
+max-width: 600px;
+line-height: 1.5;
+margin: 0 auto;
+text-shadow: 1px 1px 3px #ff69b4;
+}
+
+/* قلوب متحركة */
+.heart {
+position: absolute;
+width: 20px;
+height: 20px;
+background-color: #ff69b4;
+clip-path: polygon(50% 0%, 61% 9%, 68% 18%, 70% 27%, 65% 35%, 50% 60%, 35% 35%, 30% 27%, 32% 18%, 39% 9%);
+animation: float 5s linear infinite;
+opacity: 0.8;
+}
+
+@keyframes float {
+0% { transform: translateY(100vh) translateX(0) rotate(0deg);}
+100% { transform: translateY(-50vh) translateX(100px) rotate(360deg);}
+}
+
+/* مشغل الموسيقى في الصفحة الأخيرة */
+#loveSong {
+margin-top: 20px;
+width: 300px;
+border-radius: 15px;
+outline: none;
+cursor: pointer;
+background-color: #ff69b4;
+padding: 10px;
+}
+
+</style>  
+</head>  
+<body>  <!-- صفحة تسجيل الدخول -->  <div id="loginPage" class="page active">  
+  <div class="login-box">  
+    <h2>تسجيل الدخول</h2>  
+    <input type="text" id="username" placeholder="اسم المستخدم"><br>  
+    <input type="password" id="password" placeholder="كلمة المرور"><br>  
+    <button onclick="login()">دخول</button>  
+  </div>  
+</div>  <!-- صفحة الترحيب -->  <div id="welcomePage" class="page">  
+  <div class="welcome-box">  
+    <h2>أهلاً بك! نورت الموقع 🎉</h2>  
+    <button onclick="goToRocket()">اضغط هنا للاستكمال</button>  
+  </div>  
+</div>  <!-- صفحة الصاروخ -->  <div id="rocketPage" class="page">  
+  <div class="rocket-box">  
+    <h2>صاروخ الحب 🚀</h2>  
+    <img id="rocket" src="images/rocket.png" alt="Rocket">  
+    <div id="progressContainer">  
+      <div id="progressBar">0%</div>  
+    </div>  
+  </div>  
+</div>  <!-- الصفحة الرومانسية -->  <div id="lovePage" class="page">  
+  <div>  
+    <h1>💖 بحبك من قلبي 💖</h1>  
+    <p>  
+      أنتِ نور حياتي، وأجمل حاجة حصلتلي. كل لحظة معاكِ هي حلم جميل.    
+      قلبي دايمًا متعلق بيك، ومهما قلت مش كفاية.    
+      بحبك النهارده وبكره وكل يوم ❤️  
+    </p>  
+    <!-- مشغل الموسيقى -->  
+    <<audio id="/love.mp3" controls>  
+  <source src="/love.mp3" type="audio/mpeg">  
+  المتصفح لا يدعم تشغيل الموسيقى.  
+</audio>  
+  </div>  
+</div>  <script>  
+  function login() {  
+    const user = document.getElementById('username').value;  
+    const pass = document.getElementById('password').value;  
+    if(user === "admin" && pass === "1234") {  
+      document.getElementById('loginPage').classList.remove('active');  
+      document.getElementById('welcomePage').classList.add('active');  
+    } else {  
+      alert("اسم المستخدم أو كلمة المرور غير صحيحة");  
+    }  
+  }  
+  
+  function goToRocket() {  
+    document.getElementById('welcomePage').classList.remove('active');  
+    document.getElementById('rocketPage').classList.add('active');  
+    startRocket();  
+  }  
+  
+  function startRocket() {  
+    let width = 0;  
+    let progressBar = document.getElementById('progressBar');  
+    let rocket = document.getElementById('rocket');  
+    let interval = setInterval(() => {  
+      if(width >= 100){  
+        clearInterval(interval);  
+        rocket.style.transform = 'translateY(-500px) rotate(720deg)';  
+        setTimeout(() => {  
+          document.getElementById('rocketPage').classList.remove('active');  
+          document.getElementById('lovePage').classList.add('active');  
+          generateHearts();  
+        }, 1500);  
+      } else {  
+        width++;  
+        progressBar.style.width = width + '%';  
+        progressBar.innerHTML = width + '%';  
+      }  
+    }, 50);  
+  }  
+  
+  function generateHearts(){  
+    for(let i=0; i<50; i++){  
+      let heart = document.createElement('div');  
+      heart.className = 'heart';  
+      heart.style.left = Math.random()*100 + 'vw';  
+      heart.style.animationDuration = (5 + Math.random()*5) + 's';  
+      heart.style.width = heart.style.height = (10 + Math.random()*30) + 'px';  
+      document.body.appendChild(heart);  
+    }  
+  
+    // تشغيل الموسيقى  
+    let song = document.getElementById('loveSong');  
+    song.play().catch(() => {});  
+  }  
+</script>  </body>  
+</html>  
